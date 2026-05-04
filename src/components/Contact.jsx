@@ -38,9 +38,9 @@ export default function Contact() {
         background: 'linear-gradient(180deg, #0d2d3a 0%, #0f3547 60%, #0d2d3a 100%)',
       }}
     >
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-cyan/30 to-transparent" />
-      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 rounded-full bg-brand-cyan/5 blur-3xl" />
-      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-96 h-96 rounded-full bg-brand-purple/5 blur-3xl" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-cyan/30 to-transparent pointer-events-none" />
+      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 rounded-full bg-brand-cyan/5 blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-96 h-96 rounded-full bg-brand-purple/5 blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6">
         <motion.div
