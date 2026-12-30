@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+@theme {
+  /* Ink: dark sections */
+  --color-ink-950: #061119;
+  --color-ink-900: #0a1a25;
+  --color-ink-800: #0f2736;
+  --color-ink-700: #18394c;
+  --color-mist: #e9f4f9;
+  --color-haze: #a5bdc9;
+
+  /* Paper: light sections */
+  --color-paper: #f1f6f8;
+  --color-rule: #d3dfe5;
+  --color-slate: #47606d;
+
+  /* Accents. `brand` is the logo colour. The -deep versions are for text on light. */
+  --color-brand: #12b5ff;
+  --color-brand-deep: #00659a;
+  --color-teal: #35d6c4;
+  --color-teal-deep: #0a6f66;
+  --color-amber: #f8c063;
+  --color-amber-deep: #7d4c00;
+  --color-danger: #ff9c91;
+
+  --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1.25rem;
+  --ease-out-soft: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-ink-950);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+
+  .on-light :focus-visible {
+    outline-color: var(--color-brand-deep);
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: var(--color-ink-950);
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.25rem;
+  }
+}
+
+@utility section-y {
+  padding-block: 4.5rem;
+  @media (width >= 48rem) {
+    padding-block: 6rem;
+  }
+  @media (width >= 64rem) {
+    padding-block: 7.5rem;
+  }
+}
+
+/* Fine engineering grid that fades out towards the edges. */
+@utility bg-grid {
+  background-image:
+    linear-gradient(rgb(150 210 240 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(150 210 240 / 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 75% at 65% 35%, #000 20%, transparent 100%);
+}
+
+/* Glass-like card for dark sections. */
+@utility glass {
+  background: linear-gradient(160deg, rgb(150 215 245 / 0.1), rgb(150 215 245 / 0.04));
+  border: 1px solid rgb(150 210 240 / 0.16);
+}
+
+.select-arrow {
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a5bdc9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 1.25rem;
+}
+
+/* Scroll reveal. Browsers without scroll timelines simply show the content. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 200px;
+    }
+    .grow-line {
+      transform-origin: top;
+      animation: grow-line linear both;
+      animation-timeline: view();
+      animation-range: cover 25% cover 65%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes grow-line {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes travel {
+  from {
+    stroke-dashoffset: 24;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.travel {
+  stroke-dasharray: 6 6;
+  animation: travel 0.9s linear infinite;
+}
+
+.rise {
+  animation: rise 0.4s var(--ease-out-soft) both;
+}
+
+/* Sector explorer: one set of markup, three layouts.
+   Phone: accordion. Tablet: buttons in a grid above the panel. Laptop: list beside the panel. */
+@media (width >= 48rem) {
+  .sector-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .sector-item {
+    display: contents;
+  }
+  .sector-button {
+    order: 1;
+  }
+  .sector-panel {
+    order: 2;
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+  .sector-panel[data-open="false"] {
+    visibility: hidden;
+  }
+}
+
+@media (width >= 64rem) {
+  .sector-grid {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    grid-template-rows: repeat(6, auto) 1fr;
+    column-gap: 1.5rem;
+    row-gap: 0.5rem;
+  }
+  .sector-button {
+    grid-column: 1;
+    grid-row: var(--row);
+  }
+  .sector-panel {
+    grid-column: 2;
+    grid-row: 1 / -1;
+  }
+}
+
+/* FAQ: animate native <details> where supported. */
+.faq::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.3s var(--ease-out-soft),
+    content-visibility 0.3s allow-discrete;
+}
+.faq[open]::details-content {
+  block-size: auto;
+}
+.faq {
+  interpolate-size: allow-keywords;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Code-drawn product visuals scale with their card: everything inside uses em. */
+.visual {
+  container-type: inline-size;
+}
+.visual-inner {
+  font-size: clamp(11.5px, 2.35cqw, 15px);
+  line-height: 1.35;
+}
+
+/* Mobile menu */
+.menu-dialog::backdrop {
+  background: rgb(6 17 25 / 0.6);
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.35s;
+  animation-timing-function: var(--ease-out-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

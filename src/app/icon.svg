@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <g id="a">
+      <path d="M17.6 5 32 18.8 46.4 5" fill="none" stroke="#12b5ff" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="32" cy="21" r="5.7" fill="#12b5ff"/>
+      <path d="M21 14Q26.3 19.2 26.5 23L37.5 23Q37.7 19.2 43 14L32 14Z" fill="#12b5ff"/>
+    </g>
+  </defs>
+  <use href="#a"/>
+  <use href="#a" transform="rotate(90 32 32)"/>
+  <use href="#a" transform="rotate(180 32 32)"/>
+  <use href="#a" transform="rotate(270 32 32)"/>
+</svg>
